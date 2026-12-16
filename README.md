@@ -20,7 +20,7 @@ The four source files have no package declaration. No external libraries are req
 
 ## 3. Results
 
-On tick 1, Sultan spends 3 energy, reaches 80 and divides. Nova dies in the same tick. Feeding the colony before tick 3 lets Pico divide too. At the end of tick 8, six microbes are alive. Luna leads with 46 energy and the average is 32.7.
+On tick 1, Sultan spends 3 energy, reaches 80 and divides. Paradox dies in the same tick. Feeding the colony before tick 3 lets Luna divide too. At the end of tick 8, six microbes are alive. Zet leads with 46 energy and the average is 32.7.
 
 <details>
 <summary>Main output from the initial state through tick 8</summary>
