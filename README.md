@@ -25,13 +25,21 @@ On tick 1, Sultan spends 3 energy, reaches 80 and divides. Paradox dies in the s
 <details>
 <summary>Main output from the initial state through tick 8</summary>
 
-![Main output with two divisions and one death](docs/screenshots/main.png)
+![Main output: initial state, division, death and feeding](docs/screenshots/main1.png)
+![Main output: ticks 4–7](docs/screenshots/main2.png)
+![Main output: tick 8 and the final statistics](docs/screenshots/main3.png)
 
 </details>
 
-The test run covers 18 normal cases, 12 boundary cases and 9 invalid cases. Both images show standard output captured in a Java text pane.
+The test run in IntelliJ IDEA passed all 39 checks. It covers 18 normal cases, 12 boundary cases and 9 invalid cases.
 
-![All 39 checks passed](docs/screenshots/tests.png)
+<details>
+<summary>PetriTests output with all 39 checks passing</summary>
+
+![Test output: normal cases, boundary cases and first invalid cases](docs/screenshots/tests1.png)
+![Test output: remaining cases and the final result, 39 passed and 0 failed](docs/screenshots/tests2.png)
+
+</details>
 
 ## 4. Design decisions
 
