@@ -51,6 +51,6 @@ PowerShell could not find `javac` or `java` on my laptop. I opened the project i
 
 ## 5. AI Use
 
-- **Tool** — ChatGPT
-- **What for** — Help with the Java implementation, explanations of integer overflow, `isBlank()`, and `Double.NaN` checks, review of edge cases, and drafting this README.
-- **Parts touched** — `Microbe.java`, including `eat()`, `PetriDish.java`, `Main.java`, and `PetriTests.java`. I ran the program and tests in IntelliJ IDEA and took the screenshots. All 39 tests passed.
+- **Tool** : ChatGPT
+- **What for** : Help with the Java implementation, explanations of integer overflow, `isBlank()`, and `Double.NaN` checks, review of edge cases, and drafting this README.
+- **Parts touched** : `Microbe.java`, including `eat()`, `PetriDish.java`, `Main.java`, and `PetriTests.java`. I ran the program and tests in IntelliJ IDEA and took the screenshots. All 39 tests passed.
