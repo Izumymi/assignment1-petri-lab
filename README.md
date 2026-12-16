@@ -2,13 +2,13 @@
 
 ## 1. What the program does
 
-Five microbes from two species start in a dish with twelve slots. Each tick, living microbes spend energy according to their size. Those with at least 80 energy left divide, and those that run out die. The program prints the dish before removing dead microbes so each death is visible.
+The simulation starts with five microbes from two species in a dish with 12 slots. On each tick, living microbes use energy based on their size. A microbe dies when its energy reaches zero and can divide if it has at least 80 energy left after using energy. The program shows the result of each tick before removing dead microbes.
 
-[UML class diagram](docs/classes.png) · [Edit in draw.io](docs/classes.drawio) · [PlantUML source](docs/classes.puml)
+[UML class diagram](docs/classes.png)
 
 ## 2. Compile and run
 
-Use a JDK version 17 or newer. From the project root, run these commands in a terminal.
+Use JDK 17 or newer. From the project folder, run:
 
 ```sh
 javac -d out src/*.java
@@ -16,41 +16,41 @@ java -cp out Main
 java -cp out PetriTests
 ```
 
-The four source files have no package declaration. No external libraries are required.
+No external libraries are required.
 
 ## 3. Results
 
-On tick 1, Sultan spends 3 energy, reaches 80 and divides. Paradox dies in the same tick. Feeding the colony before tick 3 lets Luna divide too. At the end of tick 8, six microbes are alive. Zet leads with 46 energy and the average is 32.7.
+Sultan divides on tick 1, and Paradox dies on the same tick. The colony is fed before tick 3, and Luna divides on that tick. After tick 8, six microbes are alive. Zet has the most energy at 46, and the average is 32.7.
 
-<details>
-<summary>Main output from the initial state through tick 8</summary>
+### Main
 
-![Main output: initial state, division, death and feeding](docs/screenshots/main1.png)
-![Main output: ticks 4–7](docs/screenshots/main2.png)
-![Main output: tick 8 and the final statistics](docs/screenshots/main3.png)
+![Initial state and ticks 1 to 3](docs/screenshots/main1.png)
+![Ticks 4 to 7](docs/screenshots/main2.png)
+![Tick 8 and final statistics](docs/screenshots/main3.png)
 
-</details>
+### PetriTests
 
-The test run in IntelliJ IDEA passed all 39 checks. It covers 18 normal cases, 12 boundary cases and 9 invalid cases.
+All 39 checks passed in IntelliJ IDEA. The tests cover 18 normal cases, 12 boundary cases, and 9 invalid cases.
 
-<details>
-<summary>PetriTests output with all 39 checks passing</summary>
-
-![Test output: normal cases, boundary cases and first invalid cases](docs/screenshots/tests1.png)
-![Test output: remaining cases and the final result, 39 passed and 0 failed](docs/screenshots/tests2.png)
-
-</details>
+![First part of the test output](docs/screenshots/tests1.png)
+![Remaining checks and final result](docs/screenshots/tests2.png)
 
 ## 4. Design decisions
 
-**Why are there no setters for species, energy or generation?**
+**Why are there no setters for species, energy, or generation?**
 
-A microbe keeps its species for life. Energy changes through eating, living and dividing. A new microbe starts in generation 1, and division sets the daughter's generation from its parent. Public setters would let a caller skip these rules.
+The constructor sets the species once. Energy changes through `eat()`, `live()`, and `divide()`. When a microbe divides, its daughter starts one generation later than its parent. Keeping these fields private and leaving out setters prevents outside code from bypassing those rules.
 
-**Why does tick save the original count?**
+**Why does `tick()` save the original count?**
 
-Adding a daughter changes the count while the loop is running. The saved value limits both loops to the microbes present at the start. A daughter has at most 50 energy and cannot divide immediately, but checking her again would do extra work. The same loop will still give newborns their first turn on the next tick if the threshold changes later.
+Adding a daughter increases `count`. The two loops use `before` so they only process the microbes that were in the dish at the start of the tick. A daughter starts with at most 50 energy and cannot divide immediately. Using `before` keeps it out of the current tick's division loop, so it takes its first turn on the next tick.
 
-## 5. A bug found during testing
+### A problem during testing
 
-A separate check of the expression `Math.min(100, energy + food)` exposed an overflow. With 80 energy and `Integer.MAX_VALUE` units of food, the sum became -2147483569 before the minimum was taken. The final `eat` method compares the portion with `100 - energy` first. It adds only when the sum is safe. The test called "Large meal cannot overflow" checks this case.
+PowerShell could not find `javac` or `java` on my laptop. I opened the project in IntelliJ IDEA and ran `Main` and `PetriTests` using the Java runtime configured in the IDE. Both runs completed successfully, and I took the screenshots shown above.
+
+## 5. AI Use
+
+- **Tool** — ChatGPT
+- **What for** — Help with the Java implementation, explanations of integer overflow, `isBlank()`, and `Double.NaN` checks, review of edge cases, and drafting this README.
+- **Parts touched** — `Microbe.java`, including `eat()`, `PetriDish.java`, `Main.java`, and `PetriTests.java`. I ran the program and tests in IntelliJ IDEA and took the screenshots. All 39 tests passed.
