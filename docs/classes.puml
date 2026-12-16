@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+class PetriDish {
+  - label : String {readOnly}
+  - slots : Microbe[] {readOnly}
+  - count : int
+  - tickNumber : int
+  + PetriDish(label : String, capacity : int)
+  + getLabel() : String
+  + getCount() : int
+  + getTickNumber() : int
+  + getCapacity() : int
+  + add(m : Microbe) : boolean
+  + get(index : int) : Microbe
+  + feedAll(portion : int) : void
+  + tick() : int
+  + countAlive() : int
+  + strongest() : Microbe
+  + averageEnergy() : double
+  + removeDead() : int
+  + printReport() : void
+  + toString() : String
+}
+class Microbe {
+  - name : String
+  - species : String {readOnly}
+  - energy : int
+  - size : double
+  - generation : int
+  - alive : boolean
+  + Microbe(name : String, species : String, energy : int, size : double)
+  + Microbe(name : String, species : String)
+  + getName() : String
+  + getSpecies() : String
+  + getEnergy() : int
+  + getSize() : double
+  + getGeneration() : int
+  + isAlive() : boolean
+  + setName(name : String) : boolean
+  + setSize(size : double) : boolean
+  + eat(food : int) : boolean
+  + metabolism() : int
+  + live() : void
+  + canDivide() : boolean
+  + divide() : Microbe
+  + toString() : String
+}
+PetriDish o-- "0..100" Microbe : holds
+@enduml
