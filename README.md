@@ -1,6 +1,48 @@
 # Petri Lab
 
-A console simulation in Java 17.
+## 1. What the program does
 
-- `src/` contains the model, the demo and the tests.
-- `docs/` contains the class diagram and the output screenshots.
+Five microbes from two species start in a dish with twelve slots. Each tick, living microbes spend energy according to their size. Those with at least 80 energy left divide, and those that run out die. The program prints the dish before removing dead microbes so each death is visible.
+
+[UML class diagram](docs/classes.png) · [PlantUML source](docs/classes.puml)
+
+## 2. Compile and run
+
+Use a JDK version 17 or newer. From the project root, run these commands in a terminal.
+
+```sh
+javac -d out src/*.java
+java -cp out Main
+java -cp out PetriTests
+```
+
+The four source files have no package declaration. No external libraries are required.
+
+## 3. Results
+
+On tick 1, Sultan spends 3 energy, reaches 80 and divides. Nova dies in the same tick. Feeding the colony before tick 3 lets Pico divide too. At the end of tick 8, six microbes are alive. Luna leads with 46 energy and the average is 32.7.
+
+<details>
+<summary>Main output from the initial state through tick 8</summary>
+
+![Main output with two divisions and one death](docs/screenshots/main.png)
+
+</details>
+
+The test run covers 18 normal cases, 12 boundary cases and 9 invalid cases. Both images show standard output captured in a Java text pane.
+
+![All 39 checks passed](docs/screenshots/tests.png)
+
+## 4. Design decisions
+
+**Why are there no setters for species, energy or generation?**
+
+A microbe keeps its species for life. Energy changes through eating, living and dividing. A new microbe starts in generation 1, and division sets the daughter's generation from its parent. Public setters would let a caller skip these rules.
+
+**Why does tick save the original count?**
+
+Adding a daughter changes the count while the loop is running. The saved value limits both loops to the microbes present at the start. A daughter has at most 50 energy and cannot divide immediately, but checking her again would do extra work. The same loop will still give newborns their first turn on the next tick if the threshold changes later.
+
+## 5. A bug found during testing
+
+A separate check of the expression `Math.min(100, energy + food)` exposed an overflow. With 80 energy and `Integer.MAX_VALUE` units of food, the sum became -2147483569 before the minimum was taken. The final `eat` method compares the portion with `100 - energy` first. It adds only when the sum is safe. The test called "Large meal cannot overflow" checks this case.
