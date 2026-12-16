@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="petri" name="Petri Lab">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1050" pageHeight="610" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PetriDish" parent="1" vertex="1" style="group;" value="">
+          <mxGeometry x="20" y="60" width="350" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="PetriDishname" parent="PetriDish" vertex="1" style="rounded=0;strokeColor=#121212;fillColor=#ffffff;strokeWidth=1.3;fontFamily=Arial;fontColor=#121212;whiteSpace=nowrap;html=1;fontStyle=1;fontSize=19;align=center;" value="PetriDish">
+          <mxGeometry x="0" y="0" width="350" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PetriDishfields" parent="PetriDish" vertex="1" style="rounded=0;strokeColor=#121212;fillColor=#ffffff;strokeWidth=1.3;fontFamily=Arial;fontColor=#121212;whiteSpace=nowrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;fontSize=16;" value="&lt;div style=&quot;line-height:22px&quot;&gt;- label : String {readOnly}&lt;br&gt;- slots : Microbe[] {readOnly}&lt;br&gt;- count : int&lt;br&gt;- tickNumber : int&lt;/div&gt;">
+          <mxGeometry x="0" y="40" width="350" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="PetriDishmethods" parent="PetriDish" vertex="1" style="rounded=0;strokeColor=#121212;fillColor=#ffffff;strokeWidth=1.3;fontFamily=Arial;fontColor=#121212;whiteSpace=nowrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;fontSize=16;" value="&lt;div style=&quot;line-height:22px&quot;&gt;+ PetriDish(label : String, capacity : int)&lt;br&gt;+ getLabel() : String&lt;br&gt;+ getCount() : int&lt;br&gt;+ getTickNumber() : int&lt;br&gt;+ getCapacity() : int&lt;br&gt;+ add(m : Microbe) : boolean&lt;br&gt;+ get(index : int) : Microbe&lt;br&gt;+ feedAll(portion : int) : void&lt;br&gt;+ tick() : int&lt;br&gt;+ countAlive() : int&lt;br&gt;+ strongest() : Microbe&lt;br&gt;+ averageEnergy() : double&lt;br&gt;+ removeDead() : int&lt;br&gt;+ printReport() : void&lt;br&gt;+ toString() : String&lt;/div&gt;">
+          <mxGeometry x="0" y="144" width="350" height="346" as="geometry" />
+        </mxCell>
+        <mxCell id="Microbe" parent="1" vertex="1" style="group;" value="">
+          <mxGeometry x="500" y="27" width="530" height="556" as="geometry" />
+        </mxCell>
+        <mxCell id="Microbename" parent="Microbe" vertex="1" style="rounded=0;strokeColor=#121212;fillColor=#ffffff;strokeWidth=1.3;fontFamily=Arial;fontColor=#121212;whiteSpace=nowrap;html=1;fontStyle=1;fontSize=19;align=center;" value="Microbe">
+          <mxGeometry x="0" y="0" width="530" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Microbefields" parent="Microbe" vertex="1" style="rounded=0;strokeColor=#121212;fillColor=#ffffff;strokeWidth=1.3;fontFamily=Arial;fontColor=#121212;whiteSpace=nowrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;fontSize=16;" value="&lt;div style=&quot;line-height:22px&quot;&gt;- name : String&lt;br&gt;- species : String {readOnly}&lt;br&gt;- energy : int&lt;br&gt;- size : double&lt;br&gt;- generation : int&lt;br&gt;- alive : boolean&lt;/div&gt;">
+          <mxGeometry x="0" y="40" width="530" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="Microbemethods" parent="Microbe" vertex="1" style="rounded=0;strokeColor=#121212;fillColor=#ffffff;strokeWidth=1.3;fontFamily=Arial;fontColor=#121212;whiteSpace=nowrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;fontSize=16;" value="&lt;div style=&quot;line-height:22px&quot;&gt;+ Microbe(name : String, species : String, energy : int, size : double)&lt;br&gt;+ Microbe(name : String, species : String)&lt;br&gt;+ getName() : String&lt;br&gt;+ getSpecies() : String&lt;br&gt;+ getEnergy() : int&lt;br&gt;+ getSize() : double&lt;br&gt;+ getGeneration() : int&lt;br&gt;+ isAlive() : boolean&lt;br&gt;+ setName(name : String) : boolean&lt;br&gt;+ setSize(size : double) : boolean&lt;br&gt;+ eat(food : int) : boolean&lt;br&gt;+ metabolism() : int&lt;br&gt;+ live() : void&lt;br&gt;+ canDivide() : boolean&lt;br&gt;+ divide() : Microbe&lt;br&gt;+ toString() : String&lt;/div&gt;">
+          <mxGeometry x="0" y="188" width="530" height="368" as="geometry" />
+        </mxCell>
+        <mxCell id="holds" parent="1" edge="1" source="PetriDish" target="Microbe" style="endArrow=none;startArrow=diamondThin;startFill=0;startSize=17;strokeWidth=1.5;strokeColor=#121212;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="labelholds" parent="1" vertex="1" style="text;align=center;fontFamily=Arial;fontSize=15;strokeColor=none;fillColor=none;" value="holds">
+          <mxGeometry x="413" y="278" width="56" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label0..100" parent="1" vertex="1" style="text;align=center;fontFamily=Arial;fontSize=15;strokeColor=none;fillColor=none;" value="0..100">
+          <mxGeometry x="443" y="309" width="56" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

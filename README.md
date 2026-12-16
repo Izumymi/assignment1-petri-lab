@@ -4,7 +4,7 @@
 
 Five microbes from two species start in a dish with twelve slots. Each tick, living microbes spend energy according to their size. Those with at least 80 energy left divide, and those that run out die. The program prints the dish before removing dead microbes so each death is visible.
 
-[UML class diagram](docs/classes.png) · [PlantUML source](docs/classes.puml)
+[UML class diagram](docs/classes.png) · [Edit in draw.io](docs/classes.drawio) · [PlantUML source](docs/classes.puml)
 
 ## 2. Compile and run
 
